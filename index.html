@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reinald Amposta</title>
+<meta name="description" content="Portfolio of Reinald Luis F. Amposta, a Computer Science student who builds working systems: a hiking safety app, a learning platform and an e-library.">
+<meta property="og:title" content="Reinald Amposta">
+<meta property="og:description" content="Computer Science student and developer. See the systems I have built.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14202B">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,t=null,m=/[?&]t=(light|dark)/.exec(location.search);if(m)t=m[1];try{if(!t)t=localStorage.getItem("ra-theme")}catch(e){}try{if(!t)t=sessionStorage.getItem("ra-theme")}catch(e){}if(!t&&/^ra-theme=/.test(window.name))t=window.name.slice(9);if(t==="light"||t==="dark")d.setAttribute("data-ra-theme",t)})();</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header class="top fade">
+  <div class="wrap bar">
+    <a class="mark" href="#top"><i>R</i><span>Portfolio</span></a>
+    <nav class="main" id="nav" aria-label="Sections">
+      <a href="#top" data-s="top">Home</a>
+      <a href="#about" data-s="about">About</a>
+      <a href="#experience" data-s="experience">Experience</a>
+      <a href="#skills" data-s="skills">Skills</a>
+      <a href="#projects" data-s="projects">Projects</a>
+      <a href="#education" data-s="education">Education</a>
+      <a href="#contact" data-s="contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      <button class="ibtn menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero2" aria-label="Introduction">
+      <div class="hero2-in">
+        <div class="status label"><b></b> Open to internships and junior roles</div>
+        <h1 id="hname">Hi, I’m <em>Reinald Luis Amposta</em></h1>
+        <p class="role" aria-live="off"><span id="role">Software Developer</span></p>
+        <p class="lede" id="tagline"></p>
+        <div class="cta">
+          <a class="btn solid" href="#projects"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>View projects</a>
+          <a class="btn" id="b2" href="#contact">Get in touch</a>
+        </div>
+        <div class="social" id="social"></div>
+      </div>
+      <a class="scroll2" href="#about" aria-label="Scroll to About" title="Scroll to About"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(90deg);display:block"><path d="M9 18l6-6-6-6"/></svg></a>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="s" id="about">
+      <div class="sh"><h2><small>01</small>About Me</h2></div>
+      <div class="about">
+        <div class="photo"><img id="photo" alt="Portrait of Reinald Amposta" width="240" height="240"></div>
+        <div id="aboutText"></div>
+      </div>
+      <h3 class="jt">My Journey</h3>
+      <ol class="jr" id="jr"></ol>
+      <div class="hl" id="hl"></div>
+    </section>
+
+    <section class="s" id="experience">
+      <div class="sh"><h2><small>02</small>Experience</h2></div>
+      <ol class="tl" id="tl"></ol>
+    </section>
+
+    <section class="s" id="skills">
+      <div class="sh"><h2><small>03</small>Skills and Technologies</h2></div>
+      <div class="sk" id="sk"></div>
+    </section>
+
+    <section class="s" id="projects">
+      <div class="sh">
+        <h2><small>04</small>Featured Projects</h2>
+        <div class="car-tools">
+          <button class="ibtn" id="prev" type="button" aria-label="Previous project">←</button>
+          <button class="ibtn" id="next" type="button" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="car" id="car" tabindex="0" aria-label="Projects carousel"></div>
+    </section>
+
+    <section class="s" id="education">
+      <div class="sh"><h2><small>05</small>Education</h2></div>
+      <div class="edu" id="edu"></div>
+      <div class="certhead">
+        <h2><small>06</small>Certifications</h2>
+        <p>Professional credentials and completed programs</p>
+      </div>
+      <div class="certwrap">
+        <div class="car certcar" id="certs" tabindex="0" aria-label="Certificates carousel"></div>
+      </div>
+    </section>
+
+    <section class="s" id="contact">
+      <div class="contact">
+        <div>
+          <h2><small class="label" style="display:block;margin-bottom:10px">07</small>Let's build something that works.</h2>
+          <p class="lede" id="clede"></p>
+          <div class="cl" id="cl"></div>
+        </div>
+        <form class="f" id="form" novalidate>
+          <label for="fname">Name<input id="fname" name="name" type="text" autocomplete="name" maxlength="80" required></label>
+          <label for="femail">Email<input id="femail" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+          <label for="fmsg">Message<textarea id="fmsg" name="message" maxlength="2000" required></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn solid" id="send" type="submit">Send message</button>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="lb" aria-label="Certificate viewer">
+  <div class="lbbar">
+    <button class="ibtn" id="lbp" type="button" aria-label="Previous certificate">←</button>
+    <button class="ibtn" id="lbn" type="button" aria-label="Next certificate">→</button>
+    <button class="ibtn" id="lbx" type="button" aria-label="Close certificate">Close ✕</button>
+  </div>
+  <img id="lbi" alt="">
+  <p class="label" id="lbc"></p>
+</dialog>
+<div class="wrap">
+  <footer class="end label">
+    <span id="copy"></span>
+    <a class="totop box" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(90deg);display:block"><path d="M15 18l-6-6 6-6"/></svg></a>
+  </footer>
+</div>
+<noscript><p style="padding:24px">This portfolio needs JavaScript to show its content. You can reach Reinald at reinamposta@gmail.com.</p></noscript>
+<script src="js/bg.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
