@@ -368,3 +368,19 @@ body{overflow-x:clip}
 header.top.pj{background:color-mix(in srgb,var(--bg) calc(var(--bp,0)*92%),transparent);backdrop-filter:blur(calc(var(--bp,0)*6px));border-bottom-color:color-mix(in srgb,var(--line) calc(var(--bp,0)*100%),transparent)}
 /* home page: header background, blur and border fade in as the page scrolls (driven by --bp from js/main.js) */
 header.top.fade{background:color-mix(in srgb,var(--bg) calc(var(--bp,0)*92%),transparent);backdrop-filter:blur(calc(var(--bp,0)*6px));-webkit-backdrop-filter:blur(calc(var(--bp,0)*6px));border-bottom-color:color-mix(in srgb,var(--line) calc(var(--bp,0)*100%),transparent)}
+
+/* hero role slideshow */
+.rolebox{margin:18px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.rwin{display:grid;overflow:hidden;padding:9px 28px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--surface) 60%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rs{grid-area:1/1;text-align:center;white-space:nowrap;font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,2.8vw,1.8rem);letter-spacing:.01em;color:var(--signal);opacity:0;transform:translateY(120%);filter:blur(4px);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s ease,filter .6s ease}
+.rs.on{opacity:1;transform:none;filter:none}
+.rs.out{opacity:0;transform:translateY(-120%);filter:blur(4px)}
+.rdots{display:flex;gap:6px}
+.rd{border:0;background:none;padding:8px 2px;cursor:pointer}
+.rd i{display:block;width:8px;height:8px;border-radius:99px;background:var(--line);position:relative;overflow:hidden;transition:width .45s cubic-bezier(.22,1,.36,1)}
+.rd.on i{width:36px}
+.rd i::after{content:"";position:absolute;inset:0;background:var(--signal);transform-origin:left;transform:scaleX(0)}
+.rd.on i::after{animation:rfill 3200ms linear forwards}
+.rolebox:hover .rd.on i::after{animation-play-state:paused}
+@keyframes rfill{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.rs,.rd i{transition:none;filter:none}.rd.on i::after{animation:none;transform:none}}

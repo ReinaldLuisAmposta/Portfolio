@@ -15,25 +15,25 @@
   $('social').innerHTML = social;
   if (P.resume) { var b2 = $('b2'); b2.href = P.resume; b2.setAttribute('download', ''); b2.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Resume'; }
 
-  /* rotating role (static first role is already visible; rotation is progressive) */
-  var role = $('role'), ri = 0;
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  role.textContent = P.roles[0];
-  if (!reduce) {
-    var typing = false;
-    var typeTo = function (txt, done) {
-      var i = 0;
-      (function step() { i++; role.textContent = txt.slice(0, i); if (i < txt.length) setTimeout(step, 55); else done && done(); })();
-    };
-    var eraseTo = function (done) {
-      (function step() { var s = role.textContent; if (s.length > 0) { role.textContent = s.slice(0, -1); setTimeout(step, 28); } else done(); })();
-    };
-    setInterval(function () {
-      if (typing || document.hidden) return;
-      typing = true; ri = (ri + 1) % P.roles.length;
-      eraseTo(function () { typeTo(P.roles[ri], function () { typing = false; }); });
-    }, 3200);
+  /* rotating role: slides in and out of a pill, dots show progress, click a dot to jump, hover to pause */
+  var rw = $('rwin'), rd = $('rdots'), ri = 0, rn = P.roles.length;
+  rw.innerHTML = P.roles.map(function (r, i) { return '<span class="rs' + (i === 0 ? ' on' : '') + '">' + esc(r) + '</span>'; }).join('');
+  rd.innerHTML = P.roles.map(function (r, i) { return '<button type="button" class="rd' + (i === 0 ? ' on' : '') + '" aria-label="Show role: ' + esc(r) + '"><i></i></button>'; }).join('');
+  var rs = rw.children, dots = rd.children;
+  function showRole(n) {
+    if (n === ri) return;
+    var old = rs[ri];
+    old.classList.remove('on'); old.classList.add('out');
+    setTimeout(function () { old.classList.remove('out'); }, 700);
+    dots[ri].classList.remove('on');
+    ri = n; rs[ri].classList.add('on');
+    void dots[ri].offsetWidth; dots[ri].classList.add('on');
   }
+  rd.addEventListener('click', function (e) {
+    var b = e.target.closest('.rd'); if (!b) return;
+    showRole(Array.prototype.indexOf.call(dots, b));
+  });
+  rd.addEventListener('animationend', function () { showRole((ri + 1) % rn); });
 
   /* about */
   $('photo').src = P.photo;
