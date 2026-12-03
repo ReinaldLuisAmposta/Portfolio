@@ -15,6 +15,8 @@
   $('social').innerHTML = social;
   if (P.resume) { var b2 = $('b2'); b2.href = P.resume; b2.setAttribute('download', ''); b2.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Resume'; }
 
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* rotating role: slides in and out of a pill, dots show progress, click a dot to jump, hover to pause */
   var rw = $('rwin'), rd = $('rdots'), ri = 0, rn = P.roles.length;
   rw.innerHTML = P.roles.map(function (r, i) { return '<span class="rs' + (i === 0 ? ' on' : '') + '">' + esc(r) + '</span>'; }).join('');
