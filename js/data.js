@@ -106,7 +106,7 @@ window.SITE = {
         ["Verify checkpoints", "GPS position is checked against geofences to confirm a checkpoint was reached."],
         ["Alert and sync", "Positions and SOS alerts sync through Firebase to the dashboard. Without signal, an SMS goes out instead."]
       ],
-      links: { source: "" }
+      links: { source: "https://github.com/ReinaldLuisAmposta/SabayGala" }
     },
     {
       slug: "acadlearn",
@@ -135,7 +135,7 @@ window.SITE = {
         ["Build", "Express.js routes serve the pages and read and write to SQLite3."],
         ["Report", "Quiz results feed the analytics shown in teacher reports."]
       ],
-      links: { source: "" }
+      links: { source: "https://github.com/ReinaldLuisAmposta" }
     },
     {
       slug: "readme",
@@ -164,7 +164,7 @@ window.SITE = {
         ["Recommend", "Content-based recommendations suggest books related to what a member reads."],
         ["Manage", "Admins add, edit and remove books and users from the dashboard."]
       ],
-      links: { source: "" }
+      links: { source: "https://github.com/ReinaldLuisAmposta" }
     }
   ],
   education: [

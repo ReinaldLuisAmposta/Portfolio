@@ -1,6 +1,7 @@
 /* Renders one project page. The project is chosen by the URL hash, e.g. project.html#sabaygala */
 (function () {
   var S = window.SITE, root = document.getElementById('proj');
+  function srcLink(p) { return (p.links && p.links.source) || S.profile.github || ''; }
   function render() {
     var slug = (location.hash || '').replace('#', '');
     var idx = S.projects.findIndex(function (p) { return p.slug === slug; });
@@ -15,13 +16,12 @@
       '<dl class="facts"><div><dt>Date</dt><dd>' + esc(p.date) + '</dd></div><div><dt>My role</dt><dd>' + esc(p.role) + '</dd></div><div><dt>Platform</dt><dd>' + esc(p.platform) + '</dd></div></dl>' +
       (p.metrics && p.metrics.length ? '<dl class="facts m">' + p.metrics.map(function (m) { return '<div><dd><b>' + esc(m.big) + '</b></dd><dt>' + esc(m.label) + '</dt></div>'; }).join('') + '</dl>' : '') + '</div>' +
       '<div class="pcover">' + coverHTML(p) + '</div>' +
-      '<div class="pn" style="margin-bottom:8px">' + (S.profile.github ? '<a class="btn sm" href="' + esc(S.profile.github) + '" target="_blank" rel="noopener">GitHub profile</a>' : '') + '</div>' +
+      '<div class="pn" style="margin-bottom:8px">' + (srcLink(p) ? '<a class="btn sm src" href="' + esc(srcLink(p)) + '" target="_blank" rel="noopener">' + iconSVG('github') + '<span>Source code</span></a>' : '') + '</div>' +
       '<section class="s"><div class="sh"><h2>How the data moves</h2></div>' + flowHTML(p) + '</section>' +
       '<section class="s"><div class="pg"><div><div class="sh"><h2>What it does</h2></div><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       '<div class="tags" style="margin-top:20px">' + p.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>' +
       '<div><div class="sh"><h2>How it works</h2></div><ol class="steps">' + p.how.map(function (h) { return '<li><b>' + esc(h[0]) + '</b><span>' + esc(h[1]) + '</span></li>'; }).join('') + '</ol></div></div></section>' +
       '<section class="s"><div class="pn"><a class="btn" href="#' + esc(prev.slug) + '">← ' + esc(prev.title) + '</a>' +
-      (p.links && p.links.source ? '<a class="btn solid" href="' + esc(p.links.source) + '" target="_blank" rel="noopener">Source code</a>' : '') +
       '<a class="btn" href="#' + esc(next.slug) + '">' + esc(next.title) + ' →</a></div></section>';
     window.scrollTo(0, 0);
   }

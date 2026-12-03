@@ -68,7 +68,7 @@
       flowHTML(p) +
       '<div class="tags">' + p.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<div class="act">' +
-      (p.links && p.links.source ? '<a class="btn sm" href="' + esc(p.links.source) + '" target="_blank" rel="noopener">Source code</a>' : '') +
+      (p.links && p.links.source ? '<a class="btn sm src" href="' + esc(p.links.source) + '" target="_blank" rel="noopener">' + iconSVG('github') + '<span>Source code</span></a>' : '') +
       '<a class="btn sm solid" href="project.html#' + esc(p.slug) + '">View details</a></div></article>';
   }).join('');
   function wireCarousel(el, prevBtn, nextBtn) {
